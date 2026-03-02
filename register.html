@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إنشاء حساب</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="admin-panel">
+    <h2>إنشاء حساب جديد</h2>
+
+    <input type="text" id="register-name" placeholder="الاسم الكامل">
+    <input type="email" id="register-email" placeholder="البريد الإلكتروني">
+    <input type="password" id="register-password" placeholder="كلمة المرور">
+
+    <button onclick="register()">إنشاء الحساب</button>
+
+    <p id="register-message"></p>
+</section>
+
+<script>
+function register() {
+
+    const name = document.getElementById("register-name").value.trim();
+    const email = document.getElementById("register-email").value.trim();
+    const password = document.getElementById("register-password").value.trim();
+    const message = document.getElementById("register-message");
+
+    if (!name || !email || !password) {
+        message.textContent = "يرجى ملء جميع الحقول ⚠️";
+        message.style.color = "red";
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const exists = users.find(u => u.email === email);
+
+    if (exists) {
+        message.textContent = "البريد مستخدم مسبقًا ❌";
+        message.style.color = "red";
+        return;
+    }
+
+    const newUser = {
+        name,
+        email,
+        password,
+        role: "user"
+    };
+
+    users.push(newUser);
+
+    // إذا لا يوجد أدمن، أول مستخدم يصبح admin
+    if (users.length === 1) {
+        users[0].role = "admin";
+    }
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    message.textContent = "تم إنشاء الحساب بنجاح ✅";
+    message.style.color = "green";
+
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1500);
+}
+</script>
+
+</body>
+</html>

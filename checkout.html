@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إتمام الطلب</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Fashion Store</div>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="cart.html">السلة</a>
+    </nav>
+</header>
+
+<section class="admin-panel">
+    <h2>إتمام الطلب</h2>
+
+    <input type="text" id="customer-name" placeholder="الاسم الكامل">
+    <input type="text" id="customer-phone" placeholder="رقم الهاتف">
+    <input type="text" id="customer-address" placeholder="العنوان">
+
+    <button onclick="completeOrder()">تأكيد الطلب</button>
+
+    <p id="checkout-message"></p>
+</section>
+
+<footer class="footer">
+    © 2026 Fashion Store - جميع الحقوق محفوظة
+</footer>
+
+<script>
+function completeOrder() {
+
+    const name = document.getElementById("customer-name").value.trim();
+    const phone = document.getElementById("customer-phone").value.trim();
+    const address = document.getElementById("customer-address").value.trim();
+    const message = document.getElementById("checkout-message");
+
+    if (!name || !phone || !address) {
+        message.textContent = "يرجى ملء جميع البيانات ⚠️";
+        message.style.color = "red";
+        return;
+    }
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (cart.length === 0) {
+        message.textContent = "السلة فارغة ❌";
+        message.style.color = "red";
+        return;
+    }
+
+    // حفظ الطلب
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    orders.push({
+        customer: { name, phone, address },
+        items: cart,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    // تفريغ السلة
+    localStorage.removeItem("cart");
+
+    message.textContent = "تم تأكيد طلبك بنجاح 🎉";
+    message.style.color = "green";
+
+    setTimeout(() => {
+        window.location.href = "index.html";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>

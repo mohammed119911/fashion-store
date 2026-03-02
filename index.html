@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Fashion Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Fashion Store</div>
+
+    <nav>
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="cart.html">
+            🛒 السلة (<span id="cart-count">0</span>)
+        </a>
+
+        <!-- هنا سيتم عرض حالة المستخدم -->
+        <span id="user-area"></span>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>اكتشف أناقتك معنا</h1>
+        <p>أحدث صيحات الموضة بأسعار مميزة</p>
+        <button onclick="scrollToProducts()">تسوق الآن</button>
+    </div>
+</section>
+
+<section id="products" class="products-section">
+    <h2>منتجاتنا</h2>
+
+    <div class="search-box">
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="ابحث عن منتج..." 
+            onkeyup="searchProducts()"
+        >
+    </div>
+
+    <div class="products-container" id="products-container"></div>
+</section>
+
+<footer class="footer">
+    © 2026 Fashion Store - جميع الحقوق محفوظة
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

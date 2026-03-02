@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>حسابي</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Fashion Store</div>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="profile.html" class="active">حسابي</a>
+        <span id="user-area"></span>
+    </nav>
+</header>
+
+<section style="padding:40px; text-align:center;">
+    <h2>مرحباً، <span id="user-name"></span> 👋</h2>
+    <p>عدد طلباتك: <strong id="orders-count">0</strong></p>
+</section>
+
+<section style="padding:40px;">
+    <h2 style="text-align:center;margin-bottom:30px;">🛒 السلة الحالية</h2>
+    <div id="current-cart"></div>
+</section>
+
+<section style="padding:40px;">
+    <h2 style="text-align:center;margin-bottom:30px;">📦 طلباتي السابقة</h2>
+    <div id="orders-container"></div>
+</section>
+
+<footer class="footer">
+    © 2026 Fashion Store
+</footer>
+
+<script>
+
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if (!currentUser) {
+    window.location.href = "login.html";
+}
+
+document.getElementById("user-name").textContent = currentUser.email;
+
+function logout() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "index.html";
+}
+
+function updateNavbar() {
+    const userArea = document.getElementById("user-area");
+    userArea.innerHTML = `
+        <a href="#" onclick="logout()">تسجيل خروج</a>
+    `;
+}
+
+updateNavbar();
+
+/* عرض السلة */
+function displayCurrentCart() {
+    const container = document.getElementById("current-cart");
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p style='text-align:center;'>السلة فارغة حالياً.</p>";
+        return;
+    }
+
+    cart.forEach(item => {
+        container.innerHTML += `
+            <div style="background:white;padding:15px;margin:15px auto;width:85%;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+                <p><strong>${item.name}</strong></p>
+                <p>الكمية: ${item.quantity}</p>
+                <p>السعر: ${item.price} $</p>
+            </div>
+        `;
+    });
+}
+
+/* عرض الطلبات */
+function displayOrders() {
+    const container = document.getElementById("orders-container");
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    const userOrders = orders.filter(order => order.userEmail === currentUser.email);
+
+    document.getElementById("orders-count").textContent = userOrders.length;
+
+    container.innerHTML = "";
+
+    if (userOrders.length === 0) {
+        container.innerHTML = "<p style='text-align:center;'>لا توجد طلبات سابقة.</p>";
+        return;
+    }
+
+    userOrders.forEach(order => {
+
+        let itemsHTML = "";
+        order.items.forEach(item => {
+            itemsHTML += `
+                <div style="margin:5px 0;">
+                    ${item.name} × ${item.quantity}
+                </div>
+            `;
+        });
+
+        container.innerHTML += `
+            <div style="background:white;padding:20px;margin:20px auto;width:85%;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+                <p><strong>التاريخ:</strong> ${order.date}</p>
+                <hr style="margin:10px 0;">
+                ${itemsHTML}
+            </div>
+        `;
+    });
+}
+
+displayCurrentCart();
+displayOrders();
+
+</script>
+
+</body>
+</html>

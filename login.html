@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="admin-panel">
+    <h2>تسجيل الدخول</h2>
+
+    <input type="email" id="login-email" placeholder="البريد الإلكتروني">
+    <input type="password" id="login-password" placeholder="كلمة المرور">
+
+    <button onclick="login()">تسجيل الدخول</button>
+
+    <p>ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+
+    <p id="login-message"></p>
+</section>
+
+<script>
+function login() {
+
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value.trim();
+    const message = document.getElementById("login-message");
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const user = users.find(u => u.email === email && u.password === password);
+
+    if (!user) {
+        message.textContent = "بيانات غير صحيحة ❌";
+        message.style.color = "red";
+        return;
+    }
+
+    localStorage.setItem("currentUser", JSON.stringify(user));
+
+    if (user.role === "admin") {
+        window.location.href = "admin.html";
+    } else {
+        window.location.href = "index.html";
+    }
+}
+</script>
+
+</body>
+</html>

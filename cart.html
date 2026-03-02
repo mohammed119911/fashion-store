@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سلة المشتريات - Fashion Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Fashion Store</div>
+
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="cart.html" class="active">
+            🛒 السلة (<span id="cart-count">0</span>)
+        </a>
+        <span id="user-area"></span>
+    </nav>
+</header>
+
+<section class="cart-section">
+    <h2>سلة المشتريات</h2>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <p id="empty-cart-message" style="display:none; margin-top:20px;">
+        السلة فارغة 🛍️
+    </p>
+
+    <div class="summary-box">
+        <p>المجموع: <span id="subtotal">0</span> $</p>
+        <p>الضريبة (15%): <span id="tax">0</span> $</p>
+        <p>الشحن: <span id="shipping">10</span> $</p>
+        <hr>
+        <h3>الإجمالي النهائي: <span id="final-total">0</span> $</h3>
+    </div>
+
+    <div style="margin-top:20px; text-align:center;">
+        <button onclick="clearCart()">مسح السلة 🗑️</button>
+        <button onclick="goToCheckout()" style="margin-right:10px;">
+            إتمام الشراء
+        </button>
+    </div>
+</section>
+
+<footer class="footer">
+    © 2026 Fashion Store - جميع الحقوق محفوظة
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+function goToCheckout() {
+    window.location.href = "checkout.html";
+}
+</script>
+
+</body>
+</html>
